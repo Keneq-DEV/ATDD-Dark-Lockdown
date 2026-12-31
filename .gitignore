@@ -1,2 +1,5 @@
-.vscode/
+.vscode/*
+!.vscode/settings.json
 .git/
+hps_help/
+ignora.md

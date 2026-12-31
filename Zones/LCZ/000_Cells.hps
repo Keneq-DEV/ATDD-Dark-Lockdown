@@ -17,3 +17,5 @@ void Hurt(string &in Entity)
 {
   GivePlayerDamage(10, "BloodSplat", false, true);
 }
+
+/* a */

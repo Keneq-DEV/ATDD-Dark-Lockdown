@@ -1,0 +1,50 @@
+void RegisterChargingStations()
+{
+    for(int i = 0; i < 32; ++i)
+    {
+        string sName = "charging_station";
+        if(i > 0)
+            sName += "_" + i;
+
+        if(GetEntityExists(sName))
+        {
+            SetEntityPlayerInteractCallback(sName, "ChargingStation_Interact", true);
+        }
+    }
+}
+
+void OnStart()
+{
+    SetGlobalVarInt("ChargingStation_PowerOn", 1);
+    RegisterChargingStations();
+}
+
+void ChargingStation_Interact(string &in asEntity)
+{
+    if(GetGlobalVarInt("ChargingStation_PowerOn") == 0)
+    {
+        SetMessage("Messages", "ChargeStation_NoPower", 0);
+        return;
+    }
+
+    if(GetPlayerLampOil() <= 0.0f)
+    {
+        SetMessage("Messages", "ChargeStation_NeedFlashlight", 0);
+        return;
+    }
+
+    if(GetPlayerLampOil() >= 100.0f)
+    {
+        SetMessage("Messages", "ChargeStation_AlreadyFull", 0);
+        return;
+    }
+
+    SetMessage("Messages", "ChargeStation_Inserting", 0);
+    SetPlayerLampOil(100.0f);
+    AddTimer("ChargeStation_CompleteTimer", 1.0f, "ChargeStation_CompleteTimer");
+}
+
+void ChargeStation_CompleteTimer(string &in asTimer)
+{
+    SetMessage("Messages", "ChargeStation_Complete", 0);
+}
